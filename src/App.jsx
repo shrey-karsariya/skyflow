@@ -1,7 +1,8 @@
-import React, { useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { HashRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
+import Preloader from './components/Preloader';
 
 // Pages
 import Home from './pages/Home';
@@ -60,27 +61,54 @@ const ScrollRevealAndWhatsApp = () => {
 };
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Lock scroll during loading state
+    if (loading) {
+      document.body.classList.add('app-locked');
+      document.documentElement.classList.add('app-locked');
+    } else {
+      document.body.classList.remove('app-locked');
+      document.documentElement.classList.remove('app-locked');
+    }
+    
+    // Simulate loading completion
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1800);
+
+    return () => {
+      clearTimeout(timer);
+      document.body.classList.remove('app-locked');
+      document.documentElement.classList.remove('app-locked');
+    };
+  }, [loading]);
+
   return (
-    <Router>
-      <div className="app-main-layout">
-        <Navbar />
-        <main className="app-page-content">
-          <Routes>
-            <Route path="/" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/courses" element={<Courses />} />
-            <Route path="/overview" element={<Courses />} />
-            <Route path="/gallery" element={<Gallery />} />
-            <Route path="/blog" element={<Blog />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/terms" element={<Terms />} />
-          </Routes>
-        </main>
-        <Footer />
-        <ScrollRevealAndWhatsApp />
-      </div>
-    </Router>
+    <>
+      <Preloader loading={loading} />
+      <Router>
+        <div className="app-main-layout">
+          <Navbar />
+          <main className="app-page-content">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/courses" element={<Courses />} />
+              <Route path="/overview" element={<Courses />} />
+              <Route path="/gallery" element={<Gallery />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<Terms />} />
+            </Routes>
+          </main>
+          <Footer />
+          <ScrollRevealAndWhatsApp />
+        </div>
+      </Router>
+    </>
   );
 }
 

@@ -114,3 +114,10 @@
 .delay-600 { transition-delay: 600ms; }
 .delay-700 { transition-delay: 700ms; }
 .delay-800 { transition-delay: 800ms; }
+
+/* Scroll Lock during Preloading state */
+body.app-locked,
+html.app-locked {
+  overflow: hidden !important;
+  height: 100vh !important;
+}
