@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Footer Styles (Light Theme with Vector Wireframe Globe watermark)
+   ========================================================================== */
+
+.footer-section {
+  padding-top: 100px;
+  padding-bottom: 40px;
+  border-top: 1px solid var(--color-border-light);
+  background-color: #ffffff; /* Solid White Background */
+  position: relative;
+  overflow: hidden;
+}
+
+.footer-grid-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 2fr;
+  gap: 48px;
+  padding-bottom: 60px;
+  border-bottom: 1px solid var(--color-border-light);
+  position: relative;
+  z-index: 2; /* Content sits on top of earth sketch backdrop */
+}
+
+.footer-col {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.footer-logo {
+  height: 48px;
+  object-fit: contain;
+  align-self: flex-start;
+}
+
+.footer-description-text {
+  font-size: 0.95rem;
+  color: var(--color-text-body); /* Dark grey text */
+  line-height: 1.6;
+}
+
+.social-links {
+  display: flex;
+  gap: 12px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background-color: rgba(32, 187, 233, 0.08); /* light primary blue accent tint */
+  color: var(--color-primary);
+  transition: var(--transition-normal);
+}
+
+.social-icon:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-3px) rotate(5deg);
+}
+
+.footer-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-heading); /* Dark heading color */
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 30px;
+  height: 2px;
+  background-color: var(--color-primary);
+}
+
+.footer-links-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-links-list a {
+  font-size: 0.95rem;
+  color: var(--color-text-muted); /* Muted dark gray links */
+  transition: var(--transition-fast);
+}
+
+.footer-links-list a:hover {
+  color: var(--color-primary);
+  padding-left: 6px;
+}
+
+/* Newsletter Col */
+.newsletter-col {
+  gap: 16px;
+}
+
+.newsletter-description {
+  font-size: 0.9rem;
+  color: var(--color-text-body);
+  line-height: 1.5;
+}
+
+.newsletter-form {
+  display: flex;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--color-border-light);
+}
+
+.newsletter-input {
+  flex: 1;
+  padding: 14px 18px;
+  background-color: #f8fafc; /* light input background */
+  border: none;
+  outline: none;
+  color: var(--color-text-heading);
+  font-size: 0.9rem;
+}
+
+.newsletter-btn {
+  padding: 0 20px;
+  background-color: var(--color-primary);
+  border: none;
+  color: #ffffff;
+  font-family: var(--font-headings);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.newsletter-btn:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.newsletter-success {
+  color: var(--color-success);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.footer-contact-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: var(--color-text-body);
+  margin-top: 10px;
+}
+
+/* Footer Bottom */
+.footer-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 40px;
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+  position: relative;
+  z-index: 2; /* Content sits on top of earth sketch backdrop */
+}
+
+.legal-links {
+  display: flex;
+  gap: 12px;
+}
+
+.legal-links a {
+  transition: var(--transition-fast);
+  color: var(--color-text-muted);
+}
+
+.legal-links a:hover {
+  color: var(--color-primary);
+}
+
+.back-to-top {
+  background-color: rgba(32, 187, 233, 0.08); /* light blue accent tint */
+  color: var(--color-primary);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: var(--transition-normal);
+}
+
+.back-to-top:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  transform: translateY(-5px);
+}
+
+/* Wireframe Globe Watermark styling */
+.footer-earth-bg {
+  position: absolute;
+  bottom: -80px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130%;
+  max-width: 1400px;
+  height: 520px;
+  pointer-events: none;
+  z-index: 3; /* Sits on top of content as a clean overlay */
+}
+
+@media (max-width: 991px) {
+  .footer-grid-container {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 575px) {
+  .footer-grid-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+  .footer-earth-bg {
+    max-width: 750px;
+    height: 280px;
+    bottom: -40px;
+  }
+}

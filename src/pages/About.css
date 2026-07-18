@@ -1,0 +1,307 @@
+.about-page-wrapper {
+  width: 100%;
+}
+
+.about-title-section {
+  padding-top: 80px;
+  padding-bottom: 60px;
+  text-align: center;
+}
+
+.origin-story-section {
+  background-color: var(--color-bg-light);
+}
+
+.origin-content {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.about-para {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--color-text-body);
+}
+
+.origin-visual {
+  grid-column: span 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.magazine-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-light);
+  width: 100%;
+}
+
+.magazine-img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+}
+
+.magazine-caption {
+  padding: 24px;
+}
+
+.magazine-caption h4 {
+  font-size: 1.15rem;
+  color: var(--color-text-heading);
+  margin-bottom: 6px;
+}
+
+.magazine-caption p {
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+
+/* Vision / Mission Section */
+.vision-mission-card {
+  background-color: var(--color-surface);
+  border-radius: var(--radius-card);
+  padding: 48px;
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+  transition: var(--transition-spring);
+}
+
+.vision-mission-cards-col {
+  grid-column: span 7;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.vision-mission-visual-col {
+  grid-column: span 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-visual-card {
+  position: relative;
+  border-radius: var(--radius-img);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid var(--color-border-light);
+  height: 100%;
+  width: 100%;
+}
+
+.about-visual-img {
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  object-fit: cover;
+  display: block;
+  transition: var(--transition-slow);
+}
+
+.about-visual-card:hover .about-visual-img {
+  transform: scale(1.05);
+}
+
+.visual-card-overlay {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.5) 75%, transparent 100%);
+  padding: 40px 30px 24px;
+  color: #ffffff;
+  z-index: 2;
+}
+
+.visual-card-overlay h4 {
+  font-size: 1.35rem;
+  color: #ffffff;
+  margin-bottom: 6px;
+  font-family: var(--font-headings);
+}
+
+.visual-card-overlay p {
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.vision-mission-card.highlight {
+  background-color: var(--color-secondary);
+  color: var(--color-text-light);
+  border-color: transparent;
+}
+
+.vision-mission-card.highlight h3 {
+  color: var(--color-text-light);
+}
+
+.vision-mission-card.highlight p {
+  color: #94a3b8;
+}
+
+.card-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  font-family: var(--font-headings);
+  font-weight: 700;
+  font-size: 0.8rem;
+  background-color: rgba(32, 187, 233, 0.08);
+  color: var(--color-primary);
+  border-radius: var(--radius-full);
+  width: fit-content;
+}
+
+.vision-mission-card.highlight .card-badge {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: var(--color-primary);
+}
+
+.vision-mission-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-premium);
+}
+
+/* Core Values Item Cards */
+.values-grid {
+  margin-top: 50px;
+}
+
+.value-item-card {
+  grid-column: span 4;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border-light);
+  border-radius: var(--radius-card);
+  padding: 40px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: var(--transition-spring);
+}
+
+.value-item-card:hover {
+  background-color: var(--color-surface);
+  border-color: var(--color-primary);
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-md);
+}
+
+.value-num {
+  font-family: var(--font-headings);
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: rgba(32, 187, 233, 0.25);
+  line-height: 1;
+}
+
+.value-item-card:hover .value-num {
+  color: var(--color-primary);
+}
+
+.value-item-card h4 {
+  font-size: 1.35rem;
+  color: var(--color-text-heading);
+}
+
+.value-item-card p {
+  font-size: 0.95rem;
+  color: var(--color-text-body);
+  line-height: 1.6;
+}
+
+/* About CTA Area */
+.about-cta-section {
+  text-align: center;
+  background-color: var(--color-bg-dark);
+}
+
+.about-cta-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.about-cta-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.core-values-section {
+  position: relative;
+}
+
+.core-values-section::before {
+  content: '';
+  position: absolute;
+  top: 15%;
+  left: 5%;
+  width: 550px;
+  height: 380px;
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bc/Simplified_World_Map.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  filter: invert(0.2) sepia(0.5) saturate(1.5) hue-rotate(170deg) opacity(0.025);
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 991px) {
+  .origin-content {
+    grid-column: span 8;
+  }
+  .origin-visual {
+    grid-column: span 8;
+    margin-top: 40px;
+  }
+  .vision-mission-cards-col {
+    grid-column: span 8;
+  }
+  .vision-mission-visual-col {
+    grid-column: span 8;
+    margin-top: 30px;
+  }
+  .about-visual-img {
+    min-height: 320px;
+  }
+  .value-item-card {
+    grid-column: span 8;
+  }
+}
+
+@media (max-width: 767px) {
+  .origin-content {
+    grid-column: span 4;
+  }
+  .origin-visual {
+    grid-column: span 4;
+  }
+  .vision-mission-cards-col {
+    grid-column: span 4;
+  }
+  .vision-mission-card {
+    padding: 24px;
+    gap: 16px;
+  }
+  .vision-mission-visual-col {
+    grid-column: span 4;
+  }
+  .value-item-card {
+    grid-column: span 4;
+  }
+  .about-cta-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+}
